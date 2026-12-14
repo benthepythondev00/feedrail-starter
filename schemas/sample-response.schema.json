@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail sample response",
+  "type": "object",
+  "properties": {
+    "rows": {"type": "array", "items": {"type": "object"}},
+    "total_carriers": {"type": "integer", "description": "freight vertical only"},
+    "total_listings": {"type": "integer", "description": "proptech vertical only"},
+    "feeds_active": {"type": "integer", "description": "dach vertical only"}
+  },
+  "required": ["rows"],
+  "description": "GET /api/samples/{proptech|freight|dach}. Row fields per vertical are documented in README.md; production feeds use the same field names."
+}
