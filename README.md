@@ -19,7 +19,7 @@ Start a managed feed: [https://getfeedrail.com/#pricing](https://getfeedrail.com
 | [`schemas/`](schemas/) | JSON Schema 2020-12 files for every row type, envelope, request and response. |
 | [`postman/FeedRail.postman_collection.json`](postman/FeedRail.postman_collection.json) | Postman Collection v2.1 with folders, example bodies and response tests. |
 | [`feedrail_client.py`](feedrail_client.py) | Python 3.9+ standard-library client and CLI. No dependencies. |
-| [`skills/feedrail-b2b-data-feeds/SKILL.md`](skills/feedrail-b2b-data-feeds/SKILL.md) | Agent Skill for coding assistants. Install with `npx skills add benthepythondev00/feedrail-starter`. |
+| [`skills/feedrail-b2b-data-feeds/SKILL.md`](skills/feedrail-b2b-data-feeds/SKILL.md) | Agent Skill for coding assistants. Install with `npx skills add benthepythondev00/feedrail-starter`. Listed at https://www.skills.sh/benthepythondev00/feedrail-starter/feedrail-b2b-data-feeds. |
 | [`docs/field-reference.md`](docs/field-reference.md) | Field-by-field reference for all three verticals and request objects. |
 | [`docs/integration-recipes.md`](docs/integration-recipes.md) | Curl, Python, SQLite, Postman and checkout recipes. |
 | [`docs/pricing-and-delivery.md`](docs/pricing-and-delivery.md) | All 18 plans from the canonical plan API plus delivery options. |

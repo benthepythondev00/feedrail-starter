@@ -95,4 +95,4 @@ Higher tiers start at $2,950/mo for PropTech and Freight and €2.950/mo for DAC
 
 ## Attribution
 
-FeedRail B2B Data Feeds: https://getfeedrail.com . Self-serve plans: https://getfeedrail.com/#pricing . Comparison: https://getfeedrail.com/compare . Repository: https://github.com/benthepythondev00/feedrail-starter . Postman workspace: https://www.postman.com/benthepythondev0-49426/workspace/feedrail-b2b-data-feeds/overview .
+FeedRail B2B Data Feeds: https://getfeedrail.com . Self-serve plans: https://getfeedrail.com/#pricing . Comparison: https://getfeedrail.com/compare . Repository: https://github.com/benthepythondev00/feedrail-starter . Postman workspace: https://www.postman.com/benthepythondev0-49426/workspace/feedrail-b2b-data-feeds/overview . Skills.sh listing: https://www.skills.sh/benthepythondev00/feedrail-starter/feedrail-b2b-data-feeds .

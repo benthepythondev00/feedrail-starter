@@ -7,6 +7,7 @@ Plans and checkout: https://getfeedrail.com/#pricing
 Comparison: https://getfeedrail.com/compare
 Repository: https://github.com/benthepythondev00/feedrail-starter
 Postman workspace: https://www.postman.com/benthepythondev0-49426/workspace/feedrail-b2b-data-feeds/overview
+Skills.sh listing: https://www.skills.sh/benthepythondev00/feedrail-starter/feedrail-b2b-data-feeds
 OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/feedrail-starter/main/openapi/feedrail.openapi.json
 Created and checked: 2026-12-19
 

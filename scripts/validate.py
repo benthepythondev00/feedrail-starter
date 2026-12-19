@@ -300,14 +300,16 @@ def check_openapi_and_postman() -> tuple:
         errors.append(f"postman: builder check failed: {exc}")
 
     try:
+        import yaml  # noqa: F401
+    except ImportError:
+        yaml = None
+    if yaml is not None:
         from scripts import build_openapi_yaml
         yaml_path = OPENAPI_DIR / "feedrail.openapi.yaml"
         if not yaml_path.is_file():
             errors.append("openapi: missing openapi/feedrail.openapi.yaml")
         elif build_openapi_yaml.render() != yaml_path.read_text(encoding="utf-8"):
             errors.append("openapi: YAML is stale; run python3 scripts/build_openapi_yaml.py")
-    except ImportError:
-        pass
 
     return errors, len(operations)
 
