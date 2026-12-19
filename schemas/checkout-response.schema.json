@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail checkout response",
+  "type": "object",
+  "required": ["ok", "order_id", "checkout_url", "client_reference_id"],
+  "properties": {
+    "ok": {"type": "boolean", "const": true},
+    "order_id": {"type": "string", "description": "FeedRail order identifier."},
+    "checkout_url": {"type": "string", "format": "uri", "description": "Stripe Checkout Session URL. No charge occurs until the buyer pays."},
+    "client_reference_id": {"type": "string", "description": "Attribution reference stored on the order and Stripe Session."}
+  }
+}

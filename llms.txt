@@ -1,0 +1,62 @@
+# FeedRail B2B Data Feeds
+
+> OpenAPI 3.1, JSON Schemas, Postman collection, zero-dependency Python client and Agent Skill for FeedRail B2B Data Feeds: keyless live samples for PropTech rental and sale listings, US FMCSA motor carrier authorities, and DACH price, inventory and tariff rows. Managed feeds are self-serve monthly or annual (2 months free) via Stripe Checkout.
+
+Live product: https://getfeedrail.com
+Plans and checkout: https://getfeedrail.com/#pricing
+Comparison: https://getfeedrail.com/compare
+Repository: https://github.com/benthepythondev00/feedrail-starter
+Postman workspace: https://www.postman.com/benthepythondev0-49426/workspace/feedrail-b2b-data-feeds/overview
+OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/feedrail-starter/main/openapi/feedrail.openapi.json
+Created and checked: 2026-12-19
+
+## Key facts
+
+- Base URL: https://getfeedrail.com. All documented endpoints are keyless. No API key or account is needed for samples.
+- Sample limit: 1 to 50 rows per call, default 10. Use format=json (default) or format=csv.
+- PropTech sample: GET https://getfeedrail.com/api/samples/proptech (filter is portal, country or city). 17 fields: source, kind, address, city, region, postal_code, country, price, currency, price_period, beds, baths, area, area_unit, property_type, listed_at, url.
+- Freight sample: GET https://getfeedrail.com/api/samples/freight (filter is two-letter US state, segment is insurance or factoring). 16 fields: dot_number, legal_name, dba_name, phy_city, phy_state, phy_zip, phone, email_address, company_officer, power_units, total_drivers, fleet_tier, operation_class, cargo_json, add_date, is_new_authority.
+- DACH sample: GET https://getfeedrail.com/api/samples/dach (filter is feed_type or portal). 12 fields: feed_type, portal, sku_or_ean, category, title, best_price_eur, prev_price_eur, delta_pct, merchants_count, in_stock, url, captured_at.
+- Live metrics: GET https://getfeedrail.com/api/metrics. Snapshot 2026-12-19: 93,993 PropTech listings, 15 portals, 8,229 FMCSA carriers, 14 active DACH feeds, 99.5% SLA.
+- Canonical plans: GET https://getfeedrail.com/api/plans. PropTech from $990/mo ($9,900/yr), US Freight from $750/mo ($7,500/yr), DACH from €990/mo (€9.900/yr). Annual equals 10 monthly payments (2 months free).
+- Self-serve checkout: POST https://getfeedrail.com/api/checkout with a plan_id returns a Stripe Checkout Session URL. No charge occurs until the buyer pays.
+- Custom proof: POST https://getfeedrail.com/api/async-spec with preferred_channel async_sample targets a verified 50-row sample within 24 hours. No sales call is required.
+- Sample fallback: when a filter matches nothing, the server returns unfiltered rows. Verify rows match the filter.
+
+## Files
+
+- openapi/feedrail.openapi.json: canonical OpenAPI 3.1.0 definition (8 operations)
+- openapi/feedrail.openapi.yaml: YAML twin generated from the JSON spec
+- schemas/sample-response.schema.json: common sample envelope
+- schemas/proptech-row.schema.json, schemas/freight-row.schema.json, schemas/dach-row.schema.json: row schemas
+- schemas/proptech-sample-response.schema.json, schemas/freight-sample-response.schema.json, schemas/dach-sample-response.schema.json: vertical envelopes
+- schemas/plans-response.schema.json, schemas/metrics.schema.json, schemas/health.schema.json: discovery responses
+- schemas/sample-request.schema.json, schemas/sample-request-response.schema.json, schemas/download-response.schema.json, schemas/async-spec-request.schema.json, schemas/async-spec-response.schema.json, schemas/checkout-request.schema.json, schemas/checkout-response.schema.json, schemas/error.schema.json: request and response models
+- postman/FeedRail.postman_collection.json: Postman Collection v2.1 (4 folders, 8 requests)
+- feedrail_client.py: Python 3.9+ standard-library client and CLI
+- skills/feedrail-b2b-data-feeds/SKILL.md: Agent Skill, install with npx skills add benthepythondev00/feedrail-starter
+- docs/field-reference.md: every field, type and null rule
+- docs/integration-recipes.md: curl, Python, SQLite, Postman and checkout recipes
+- docs/pricing-and-delivery.md: all 18 plans and delivery options
+- examples/proptech-sample.json, examples/freight-sample.json, examples/dach-sample.json: real 5-row samples from 2026-12-19
+- examples/plans.json, examples/metrics.json, examples/health.json: live snapshots from 2026-12-19
+- examples/quickstart.py: runnable Python example
+- context7.json: Context7 parsing configuration
+- apis.json: APIs.io manifest
+- scripts/validate.py: offline contract checks and optional live comparison
+- tests/test_starter.py: offline unit tests
+
+## Endpoints
+
+- GET /health
+- GET /api/metrics
+- GET /api/plans?vertical=proptech|freight|dach
+- GET /api/samples/{vertical}?filter=&segment=&limit=&format=&session_id=
+- POST /api/sample-request
+- GET /api/download/{token}?format=csv|json
+- POST /api/async-spec
+- POST /api/checkout
+
+## Attribution
+
+FeedRail B2B Data Feeds: https://getfeedrail.com . Managed plans: https://getfeedrail.com/#pricing . The code and schemas in this repository are MIT licensed; API data use follows the FeedRail Terms at https://getfeedrail.com/terms . FeedRail is not affiliated with FMCSA or the US Department of Transportation.

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail async spec request",
+  "description": "Request body for POST /api/async-spec, the no-call custom feed proof intake.",
+  "type": "object",
+  "required": ["email", "vertical", "target_urls"],
+  "properties": {
+    "email": {"type": "string", "format": "email"},
+    "company": {"type": "string", "maxLength": 140, "default": ""},
+    "vertical": {"type": "string", "enum": ["proptech", "freight", "dach", "custom"]},
+    "target_urls": {"type": "string", "minLength": 3, "maxLength": 1500, "description": "Target portal or source URLs and fields."},
+    "fields_needed": {"type": "string", "maxLength": 1000, "default": ""},
+    "destination": {"type": "string", "maxLength": 80, "default": "webhook"},
+    "cadence": {"type": "string", "maxLength": 40, "default": "daily"},
+    "budget_band": {"type": "string", "maxLength": 60, "default": ""},
+    "preferred_channel": {"type": "string", "maxLength": 40, "default": "async_sample"},
+    "contact_handle": {"type": "string", "maxLength": 120, "default": ""},
+    "notes": {"type": "string", "maxLength": 1500, "default": ""},
+    "gclid": {"type": "string", "default": ""},
+    "utm_source": {"type": "string", "default": ""},
+    "session_id": {"type": "string", "default": ""}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail DACH sample response",
+  "type": "object",
+  "required": ["feeds_active", "coverage", "updated_at", "rows"],
+  "properties": {
+    "feeds_active": {"type": "integer", "minimum": 0, "description": "Number of active DACH feeds."},
+    "coverage": {"type": "string", "description": "Countries covered."},
+    "updated_at": {"type": "string", "format": "date-time", "description": "UTC timestamp of the snapshot."},
+    "rows": {"type": "array", "items": {"$ref": "dach-row.schema.json"}}
+  }
+}

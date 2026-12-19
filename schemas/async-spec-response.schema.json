@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail async spec response",
+  "type": "object",
+  "required": ["ok", "spec_id", "eta_hours", "preferred_channel"],
+  "properties": {
+    "ok": {"type": "boolean", "const": true},
+    "spec_id": {"type": "string", "description": "Identifier for the submitted spec."},
+    "eta_hours": {"type": "integer", "minimum": 0, "description": "Expected response hours; 24 for async_sample, 4 for other channels."},
+    "preferred_channel": {"type": "string", "description": "Channel echoed from the request."}
+  }
+}

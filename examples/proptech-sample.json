@@ -1,0 +1,134 @@
+{
+  "total_listings": 93993,
+  "sources": [
+    {
+      "source": "rightmove",
+      "n": 26353
+    },
+    {
+      "source": "zoopla",
+      "n": 20982
+    },
+    {
+      "source": "apartments-com",
+      "n": 16664
+    },
+    {
+      "source": "zumper",
+      "n": 10680
+    },
+    {
+      "source": "idealista",
+      "n": 6126
+    },
+    {
+      "source": "immobiliare",
+      "n": 2685
+    },
+    {
+      "source": "redfin",
+      "n": 1732
+    },
+    {
+      "source": "redfin-rentals",
+      "n": 1648
+    }
+  ],
+  "rows": [
+    {
+      "source": "idealista",
+      "kind": "rent",
+      "address": "Apartamento T2 na Rua Fernanda Botelho, Avenida do Uruguai, Benfica",
+      "city": "Benfica",
+      "region": "Lisboa",
+      "postal_code": null,
+      "country": "PT",
+      "price": 1500.0,
+      "currency": "EUR",
+      "price_period": "month",
+      "beds": 2.0,
+      "baths": 1.0,
+      "area": 108.0,
+      "area_unit": "sqm",
+      "property_type": "flat",
+      "listed_at": null,
+      "url": "https://www.idealista.pt/imovel/35543071/"
+    },
+    {
+      "source": "idealista",
+      "kind": "rent",
+      "address": "Apartamento T2 na Rua da Emenda, 46, Chiado - Pç. de Camões, Misericórdia",
+      "city": "Misericórdia",
+      "region": "Lisboa",
+      "postal_code": null,
+      "country": "PT",
+      "price": 1250.0,
+      "currency": "EUR",
+      "price_period": "month",
+      "beds": 2.0,
+      "baths": 1.0,
+      "area": 74.0,
+      "area_unit": "sqm",
+      "property_type": "flat",
+      "listed_at": null,
+      "url": "https://www.idealista.pt/imovel/35543591/"
+    },
+    {
+      "source": "idealista",
+      "kind": "rent",
+      "address": "Apartamento T2 na Rua José Gamboa, 1, Centro Histórico - Quinta da Luz, Carnide",
+      "city": "Carnide",
+      "region": "Lisboa",
+      "postal_code": null,
+      "country": "PT",
+      "price": 1650.0,
+      "currency": "EUR",
+      "price_period": "month",
+      "beds": 2.0,
+      "baths": 2.0,
+      "area": 100.0,
+      "area_unit": "sqm",
+      "property_type": "flat",
+      "listed_at": null,
+      "url": "https://www.idealista.pt/imovel/35543443/"
+    },
+    {
+      "source": "idealista",
+      "kind": "rent",
+      "address": "Apartamento T2 na Rua Maria Veleda, 4, Centro Histórico - Quinta da Luz, Carnide",
+      "city": "Carnide",
+      "region": "Lisboa",
+      "postal_code": null,
+      "country": "PT",
+      "price": 1450.0,
+      "currency": "EUR",
+      "price_period": "month",
+      "beds": 2.0,
+      "baths": 1.0,
+      "area": 90.0,
+      "area_unit": "sqm",
+      "property_type": "flat",
+      "listed_at": null,
+      "url": "https://www.idealista.pt/imovel/35544362/"
+    },
+    {
+      "source": "idealista",
+      "kind": "rent",
+      "address": "Apartamento T2 na Praça Francisco Sá Carneiro, 8, Centro, Areeiro",
+      "city": "Areeiro",
+      "region": "Lisboa",
+      "postal_code": null,
+      "country": "PT",
+      "price": 1400.0,
+      "currency": "EUR",
+      "price_period": "month",
+      "beds": 2.0,
+      "baths": 1.0,
+      "area": 84.0,
+      "area_unit": "sqm",
+      "property_type": "flat",
+      "listed_at": null,
+      "url": "https://www.idealista.pt/imovel/35544814/"
+    }
+  ]
+}

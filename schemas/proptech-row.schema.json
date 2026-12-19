@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail PropTech listing row",
+  "type": "object",
+  "required": [
+    "source", "kind", "address", "city", "region", "postal_code", "country",
+    "price", "currency", "price_period", "beds", "baths", "area", "area_unit",
+    "property_type", "listed_at", "url"
+  ],
+  "properties": {
+    "source": {"type": "string", "description": "Portal source key such as idealista, rightmove or zumper."},
+    "kind": {"type": "string", "enum": ["sale", "rent"], "description": "Listing transaction type."},
+    "address": {"type": ["string", "null"], "description": "Public listing address or building description when the portal publishes one."},
+    "city": {"type": "string", "description": "City or locality."},
+    "region": {"type": ["string", "null"], "description": "Region, state or province when published."},
+    "postal_code": {"type": ["string", "null"], "description": "Postal code when published."},
+    "country": {"type": "string", "pattern": "^[A-Z]{2}$", "description": "ISO 3166-1 alpha-2 country code."},
+    "price": {"type": "number", "minimum": 0, "description": "Asking price or rent in the listing currency."},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$", "description": "ISO 4217 currency code."},
+    "price_period": {"type": ["string", "null"], "enum": ["month", "year", null], "description": "Rent period; null for sale prices and when the portal omits it."},
+    "beds": {"type": ["number", "null"], "minimum": 0, "description": "Bedroom count when published."},
+    "baths": {"type": ["number", "null"], "minimum": 0, "description": "Bathroom count when published."},
+    "area": {"type": ["number", "null"], "minimum": 0, "description": "Floor area in area_unit when published."},
+    "area_unit": {"type": ["string", "null"], "enum": ["sqm", "sqft", null], "description": "Area unit when published."},
+    "property_type": {"type": ["string", "null"], "description": "Portal property type label."},
+    "listed_at": {"type": ["string", "null"], "format": "date-time", "description": "Listing publish time when the portal exposes one."},
+    "url": {"type": "string", "format": "uri", "description": "Canonical public listing URL."}
+  }
+}

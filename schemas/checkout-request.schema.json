@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail checkout request",
+  "description": "Request body for POST /api/checkout. Plan ids and current prices come from GET /api/plans.",
+  "type": "object",
+  "required": ["plan_id"],
+  "properties": {
+    "plan_id": {"type": "string", "minLength": 1, "description": "Plan id from GET /api/plans, for example freight_feed_monthly or proptech_feed_annual."},
+    "email": {"type": "string", "default": "", "description": "Optional email prefilled on the Stripe Checkout Session."},
+    "company": {"type": "string", "maxLength": 140, "default": ""},
+    "spec_notes": {"type": "string", "maxLength": 1000, "default": ""},
+    "gclid": {"type": "string", "default": ""},
+    "wbraid": {"type": "string", "default": ""},
+    "gbraid": {"type": "string", "default": ""},
+    "utm_source": {"type": "string", "default": ""},
+    "utm_medium": {"type": "string", "default": ""},
+    "utm_campaign": {"type": "string", "default": ""},
+    "session_id": {"type": "string", "default": "", "description": "Optional caller session id."}
+  }
+}

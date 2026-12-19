@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail plans response",
+  "type": "object",
+  "required": ["plans"],
+  "properties": {
+    "plans": {
+      "type": "array",
+      "items": {"$ref": "plan.schema.json"},
+      "description": "All self-serve plans, optionally filtered by vertical."
+    }
+  }
+}

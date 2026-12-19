@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail PropTech sample response",
+  "type": "object",
+  "required": ["total_listings", "sources", "rows"],
+  "properties": {
+    "total_listings": {"type": "integer", "minimum": 0, "description": "Total listings in the snapshot."},
+    "sources": {
+      "type": "array",
+      "description": "Per-portal row counts in the snapshot.",
+      "items": {
+        "type": "object",
+        "required": ["source", "n"],
+        "properties": {
+          "source": {"type": "string"},
+          "n": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "rows": {"type": "array", "items": {"$ref": "proptech-row.schema.json"}}
+  }
+}

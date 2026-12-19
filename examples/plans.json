@@ -1,0 +1,184 @@
+{
+  "plans": [
+    {
+      "id": "proptech_feed_monthly",
+      "vertical": "proptech",
+      "name": "FeedRail PropTech — Managed Feed (Monthly)",
+      "unit_amount": 99000,
+      "currency": "usd",
+      "interval": "month",
+      "display": "$990/mo",
+      "deliverable": "Daily/hourly cleaned feed from up to 3 portals (Zumper, Apartments.com, Rightmove, Craigslist, Idealista, Bayut) via API, Webhook, S3 or CSV + 99.5% broken-parser SLA."
+    },
+    {
+      "id": "proptech_feed_annual",
+      "vertical": "proptech",
+      "name": "FeedRail PropTech — Managed Feed (Annual · 2 Months Free)",
+      "unit_amount": 990000,
+      "currency": "usd",
+      "interval": "year",
+      "display": "$9,900/yr",
+      "deliverable": "Annual prepaid Managed Feed (2 months free) — up to 3 portals, daily/hourly sync, 99.5% SLA, automatic Stripe invoice."
+    },
+    {
+      "id": "proptech_pipeline_monthly",
+      "vertical": "proptech",
+      "name": "FeedRail PropTech — Dedicated Pipeline (Monthly)",
+      "unit_amount": 295000,
+      "currency": "usd",
+      "interval": "month",
+      "display": "$2,950/mo",
+      "deliverable": "Up to 8 global portals + custom schema + price-drop/rent-change diff webhooks + AI enrichment + 24h parser repair SLA + 7-day proof guarantee."
+    },
+    {
+      "id": "proptech_pipeline_annual",
+      "vertical": "proptech",
+      "name": "FeedRail PropTech — Dedicated Pipeline (Annual · 2 Months Free)",
+      "unit_amount": 2950000,
+      "currency": "usd",
+      "interval": "year",
+      "display": "$29,500/yr",
+      "deliverable": "Annual prepaid Dedicated PropTech Pipeline (2 months free) — up to 8 portals, diff webhooks, 24h SLA."
+    },
+    {
+      "id": "proptech_cluster_monthly",
+      "vertical": "proptech",
+      "name": "FeedRail PropTech — Enterprise Cluster (Monthly)",
+      "unit_amount": 550000,
+      "currency": "usd",
+      "interval": "month",
+      "display": "$5,500/mo",
+      "deliverable": "Unlimited portals, dedicated proxy pool, direct Snowflake/Postgres/CRM sync, custom extraction rules, async Slack/ticket SLA."
+    },
+    {
+      "id": "proptech_cluster_annual",
+      "vertical": "proptech",
+      "name": "FeedRail PropTech — Enterprise Cluster (Annual · 2 Months Free)",
+      "unit_amount": 5500000,
+      "currency": "usd",
+      "interval": "year",
+      "display": "$55,000/yr",
+      "deliverable": "Annual prepaid Enterprise PropTech Cluster (2 months free)."
+    },
+    {
+      "id": "freight_feed_monthly",
+      "vertical": "freight",
+      "name": "FeedRail Freight — Daily FMCSA Authority Feed (Monthly)",
+      "unit_amount": 75000,
+      "currency": "usd",
+      "interval": "month",
+      "display": "$750/mo",
+      "deliverable": "Daily new US DOT/MC authorities, fleet size, cargo types, officer contact & phone via clean CSV, JSON API, or HubSpot/CRM webhook."
+    },
+    {
+      "id": "freight_feed_annual",
+      "vertical": "freight",
+      "name": "FeedRail Freight — Daily FMCSA Authority Feed (Annual · 2 Months Free)",
+      "unit_amount": 750000,
+      "currency": "usd",
+      "interval": "year",
+      "display": "$7,500/yr",
+      "deliverable": "Annual prepaid Daily FMCSA Feed (2 months free) + automatic Stripe invoice."
+    },
+    {
+      "id": "freight_pipeline_monthly",
+      "vertical": "freight",
+      "name": "FeedRail Freight — Enriched Carrier Pipeline (Monthly)",
+      "unit_amount": 295000,
+      "currency": "usd",
+      "interval": "month",
+      "display": "$2,950/mo",
+      "deliverable": "Daily FMCSA authorities + insurance renewal triggers + verified email/phone enrichment + direct CRM/dialer auto-routing + 7-day proof guarantee."
+    },
+    {
+      "id": "freight_pipeline_annual",
+      "vertical": "freight",
+      "name": "FeedRail Freight — Enriched Carrier Pipeline (Annual · 2 Months Free)",
+      "unit_amount": 2950000,
+      "currency": "usd",
+      "interval": "year",
+      "display": "$29,500/yr",
+      "deliverable": "Annual prepaid Enriched Carrier Pipeline (2 months free)."
+    },
+    {
+      "id": "freight_enterprise_monthly",
+      "vertical": "freight",
+      "name": "FeedRail Freight — Multi-Branch Custom Pipeline (Monthly)",
+      "unit_amount": 495000,
+      "currency": "usd",
+      "interval": "month",
+      "display": "$4,950/mo",
+      "deliverable": "Multi-branch producer territory routing, custom underwriting/quoting webhooks, dedicated enrichment & 24h SLA."
+    },
+    {
+      "id": "freight_enterprise_annual",
+      "vertical": "freight",
+      "name": "FeedRail Freight — Multi-Branch Custom Pipeline (Annual · 2 Months Free)",
+      "unit_amount": 4950000,
+      "currency": "usd",
+      "interval": "year",
+      "display": "$49,500/yr",
+      "deliverable": "Annual prepaid Multi-Branch Freight Pipeline (2 months free)."
+    },
+    {
+      "id": "dach_feed_monthly",
+      "vertical": "dach",
+      "name": "FeedRail DACH — Managed Preis- & Markt-Feed (Monatlich)",
+      "unit_amount": 99000,
+      "currency": "eur",
+      "interval": "month",
+      "display": "€990/mo",
+      "deliverable": "Taegliche/stuendliche DACH Preis-, Bestands- oder Inserats-Feeds (Idealo, Geizhals, Mobile.de, Kleinanzeigen, ImmoScout) per JSON/CSV/Webhook inkl. 99,5% Parser-SLA."
+    },
+    {
+      "id": "dach_feed_annual",
+      "vertical": "dach",
+      "name": "FeedRail DACH — Managed Feed (Jaehrlich · 2 Monate gratis)",
+      "unit_amount": 990000,
+      "currency": "eur",
+      "interval": "year",
+      "display": "€9.900/yr",
+      "deliverable": "Jaehrliche Vorauszahlung (2 Monate gratis) inkl. EU-konformer Stripe-Rechnung."
+    },
+    {
+      "id": "dach_pipeline_monthly",
+      "vertical": "dach",
+      "name": "FeedRail DACH — Automatisierte Tarif- & Lead-Pipeline (Monatlich)",
+      "unit_amount": 295000,
+      "currency": "eur",
+      "interval": "month",
+      "display": "€2.950/mo",
+      "deliverable": "Automatische Tarifrechner-Abfragen, Preis-Alerts, Zapier/CRM-Sync & DOCX/PDF-Angebotserzeugung mit 24h SLA und 7-Tage-Funktionsgarantie."
+    },
+    {
+      "id": "dach_pipeline_annual",
+      "vertical": "dach",
+      "name": "FeedRail DACH — Tarif- & Lead-Pipeline (Jaehrlich · 2 Monate gratis)",
+      "unit_amount": 2950000,
+      "currency": "eur",
+      "interval": "year",
+      "display": "€29.500/yr",
+      "deliverable": "Jaehrliche Vorauszahlung DACH Pipeline (2 Monate gratis)."
+    },
+    {
+      "id": "dach_enterprise_monthly",
+      "vertical": "dach",
+      "name": "FeedRail DACH — Dedicated ERP & Daten-Cluster (Monatlich)",
+      "unit_amount": 550000,
+      "currency": "eur",
+      "interval": "month",
+      "display": "€5.500/mo",
+      "deliverable": "Unbegrenzte Portale, ERP-/Lager- & CRM-Integration, dedizierte Proxys und garantierte Betriebsueberwachung."
+    },
+    {
+      "id": "dach_enterprise_annual",
+      "vertical": "dach",
+      "name": "FeedRail DACH — Dedicated Cluster (Jaehrlich · 2 Monate gratis)",
+      "unit_amount": 5500000,
+      "currency": "eur",
+      "interval": "year",
+      "display": "€55.000/yr",
+      "deliverable": "Jaehrliche Vorauszahlung Dedicated DACH Cluster (2 Monate gratis)."
+    }
+  ]
+}

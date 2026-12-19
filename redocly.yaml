@@ -1,0 +1,5 @@
+# The discovery endpoints (/health, /api/metrics, /api/plans) are read-only and have no 4xx branch.
+extends:
+  - recommended
+rules:
+  operation-4xx-response: off

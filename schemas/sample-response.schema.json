@@ -1,13 +1,29 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "FeedRail sample response",
+  "description": "Common envelope returned by GET /api/samples/{proptech|freight|dach} and GET /api/download/{token}?format=json. Vertical-specific envelopes are validated by proptech-sample-response.schema.json, freight-sample-response.schema.json and dach-sample-response.schema.json.",
   "type": "object",
-  "properties": {
-    "rows": {"type": "array", "items": {"type": "object"}},
-    "total_carriers": {"type": "integer", "description": "freight vertical only"},
-    "total_listings": {"type": "integer", "description": "proptech vertical only"},
-    "feeds_active": {"type": "integer", "description": "dach vertical only"}
-  },
   "required": ["rows"],
-  "description": "GET /api/samples/{proptech|freight|dach}. Row fields per vertical are documented in README.md; production feeds use the same field names."
+  "properties": {
+    "rows": {
+      "type": "array",
+      "description": "Sample rows. Each row follows the schema for its vertical.",
+      "items": {
+        "oneOf": [
+          {"$ref": "proptech-row.schema.json"},
+          {"$ref": "freight-row.schema.json"},
+          {"$ref": "dach-row.schema.json"}
+        ]
+      }
+    },
+    "total_listings": {"type": "integer", "minimum": 0, "description": "PropTech responses only."},
+    "sources": {"type": "array", "description": "PropTech responses only: per-portal row counts."},
+    "total_carriers": {"type": "integer", "minimum": 0, "description": "Freight responses only."},
+    "new_authorities": {"type": "integer", "minimum": 0, "description": "Freight responses only."},
+    "feeds_active": {"type": "integer", "minimum": 0, "description": "DACH responses only."},
+    "coverage": {"type": "string", "description": "DACH responses only."},
+    "updated_at": {"type": "string", "format": "date-time", "description": "DACH and download responses."},
+    "vertical": {"type": "string", "enum": ["proptech", "freight", "dach"], "description": "Download responses only."},
+    "count": {"type": "integer", "minimum": 0, "description": "Download responses only: number of rows."}
+  }
 }

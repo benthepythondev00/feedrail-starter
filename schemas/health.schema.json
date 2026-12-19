@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail health response",
+  "type": "object",
+  "required": ["ok", "service", "time"],
+  "properties": {
+    "ok": {"type": "boolean", "const": true, "description": "True when the API process is serving requests."},
+    "service": {"type": "string", "description": "Service identifier.", "examples": ["feedrail-b2b"]},
+    "time": {"type": "string", "format": "date-time", "description": "Current UTC time in ISO 8601 format."}
+  }
+}

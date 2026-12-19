@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail US FMCSA freight carrier row",
+  "type": "object",
+  "required": [
+    "dot_number", "legal_name", "dba_name", "phy_city", "phy_state", "phy_zip",
+    "phone", "email_address", "company_officer", "power_units", "total_drivers",
+    "fleet_tier", "operation_class", "cargo_json", "add_date", "is_new_authority"
+  ],
+  "properties": {
+    "dot_number": {"type": "string", "pattern": "^[0-9]+$", "description": "USDOT number as digits."},
+    "legal_name": {"type": "string", "minLength": 1, "description": "Carrier legal name from the FMCSA census."},
+    "dba_name": {"type": ["string", "null"], "description": "Doing-business-as name, empty when none is filed."},
+    "phy_city": {"type": ["string", "null"], "description": "Physical city."},
+    "phy_state": {"type": "string", "pattern": "^[A-Z]{2}$", "description": "Two-letter US state code."},
+    "phy_zip": {"type": ["string", "null"], "description": "Physical ZIP code."},
+    "phone": {"type": ["string", "null"], "description": "Business phone on file with FMCSA."},
+    "email_address": {"type": ["string", "null"], "description": "Business email on file with FMCSA."},
+    "company_officer": {"type": ["string", "null"], "description": "Company officer name on file with FMCSA."},
+    "power_units": {"type": "integer", "minimum": 0, "description": "Fleet power units reported to FMCSA."},
+    "total_drivers": {"type": "integer", "minimum": 0, "description": "Total drivers reported to FMCSA."},
+    "fleet_tier": {"type": "string", "description": "Derived fleet size bucket.", "examples": ["small_fleet", "mid_fleet", "large_fleet"]},
+    "operation_class": {"type": "string", "description": "Operating classification such as FOR HIRE or PRIVATE PROPERTY."},
+    "cargo_json": {"type": "string", "description": "JSON-encoded string array of cargo classes.", "examples": ["[\"Building Materials\", \"Construction\"]"]},
+    "add_date": {"type": "string", "format": "date", "description": "Authority add date in YYYY-MM-DD format."},
+    "is_new_authority": {"type": "integer", "enum": [0, 1], "description": "1 when the carrier is a newly authorized authority."}
+  }
+}

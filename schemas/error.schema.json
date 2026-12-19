@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail error response",
+  "type": "object",
+  "required": ["detail"],
+  "properties": {
+    "detail": {
+      "description": "Error message or FastAPI validation error list.",
+      "oneOf": [
+        {"type": "string"},
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["loc", "msg", "type"],
+            "properties": {
+              "loc": {"type": "array", "items": {"type": ["string", "integer"]}},
+              "msg": {"type": "string"},
+              "type": {"type": "string"}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

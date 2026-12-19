@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail sample request response",
+  "type": "object",
+  "required": ["ok", "download_csv", "download_json", "email_sent"],
+  "properties": {
+    "ok": {"type": "boolean", "const": true},
+    "download_csv": {"type": "string", "format": "uri", "description": "Signed CSV download URL for the requested sample."},
+    "download_json": {"type": "string", "format": "uri", "description": "Signed JSON download URL for the requested sample."},
+    "email_sent": {"type": "boolean", "description": "True when the email provider accepted the sample email."}
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail DACH price and inventory row",
+  "type": "object",
+  "required": [
+    "feed_type", "portal", "sku_or_ean", "category", "title",
+    "best_price_eur", "prev_price_eur", "delta_pct", "merchants_count",
+    "in_stock", "url", "captured_at"
+  ],
+  "properties": {
+    "feed_type": {"type": "string", "description": "Feed category such as ecommerce_price_monitor, auto_dealer_inventory, insurance_tariff_quote or real_estate_dach."},
+    "portal": {"type": "string", "description": "Source portal or feed label."},
+    "sku_or_ean": {"type": ["string", "null"], "description": "SKU, EAN or source reference identifier."},
+    "category": {"type": "string", "description": "Portal category label."},
+    "title": {"type": "string", "description": "Product, vehicle, tariff or listing title."},
+    "best_price_eur": {"type": "number", "description": "Current best price in EUR."},
+    "prev_price_eur": {"type": ["number", "null"], "description": "Previous observed price in EUR when a prior capture exists."},
+    "delta_pct": {"type": ["number", "null"], "description": "Percentage change from prev_price_eur to best_price_eur."},
+    "merchants_count": {"type": "integer", "minimum": 0, "description": "Number of merchants or offers observed."},
+    "in_stock": {"type": "boolean", "description": "Stock availability when the portal reports it."},
+    "url": {"type": "string", "format": "uri", "description": "Public source URL for the item."},
+    "captured_at": {"type": "string", "format": "date-time", "description": "UTC timestamp of the capture."}
+  }
+}

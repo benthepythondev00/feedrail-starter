@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail sample download response (JSON)",
+  "type": "object",
+  "required": ["vertical", "count", "rows"],
+  "properties": {
+    "vertical": {"type": "string", "enum": ["proptech", "freight", "dach"]},
+    "count": {"type": "integer", "minimum": 0, "description": "Number of rows in this download."},
+    "rows": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {"$ref": "proptech-row.schema.json"},
+          {"$ref": "freight-row.schema.json"},
+          {"$ref": "dach-row.schema.json"}
+        ]
+      }
+    }
+  }
+}

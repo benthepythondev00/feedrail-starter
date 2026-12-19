@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail sample request",
+  "description": "Request body for POST /api/sample-request. The API emails live CSV and JSON download links and returns them in the response.",
+  "type": "object",
+  "required": ["email", "vertical"],
+  "properties": {
+    "email": {"type": "string", "format": "email", "description": "Work email that receives the sample links."},
+    "company": {"type": "string", "maxLength": 140, "default": "", "description": "Optional company name."},
+    "vertical": {"type": "string", "enum": ["proptech", "freight", "dach"], "description": "Requested vertical."},
+    "buyer_role": {"type": "string", "maxLength": 80, "default": "", "description": "Optional role or use case; for freight this is passed as segment."},
+    "filter_query": {"type": "string", "maxLength": 120, "default": "", "description": "Optional portal, country, city, state or feed_type filter."},
+    "gclid": {"type": "string", "default": "", "description": "Optional ad click id."},
+    "wbraid": {"type": "string", "default": "", "description": "Optional ad click id."},
+    "gbraid": {"type": "string", "default": "", "description": "Optional ad click id."},
+    "utm_source": {"type": "string", "default": "", "description": "Optional campaign source."},
+    "utm_medium": {"type": "string", "default": "", "description": "Optional campaign medium."},
+    "utm_campaign": {"type": "string", "default": "", "description": "Optional campaign name."},
+    "session_id": {"type": "string", "default": "", "description": "Optional caller session id."}
+  }
+}

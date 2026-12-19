@@ -1,0 +1,76 @@
+{
+  "aid": "feedrail",
+  "name": "FeedRail B2B Data Feeds",
+  "description": "Keyless sample API and managed B2B data feeds for PropTech rental and sale listings, US FMCSA motor carrier authorities, and DACH price, inventory and tariff rows, with OpenAPI 3.1, JSON Schemas, a Postman collection and a Python client.",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/feedrail-starter/main/apis.json",
+  "created": "2026-12-19",
+  "modified": "2026-12-19",
+  "specificationVersion": "0.19",
+  "tags": [
+    "B2B Data",
+    "Data Feeds",
+    "OpenAPI",
+    "FMCSA",
+    "PropTech",
+    "Real Estate",
+    "Logistics",
+    "DACH"
+  ],
+  "apis": [
+    {
+      "aid": "feedrail:b2b-data-feeds",
+      "name": "FeedRail B2B Data Feeds API",
+      "description": "Fetch live keyless samples for PropTech listings, US FMCSA carriers and DACH price rows, read canonical plans, request emailed samples, submit custom feed specs and create self-serve Stripe Checkout Sessions.",
+      "humanURL": "https://getfeedrail.com",
+      "baseURL": "https://getfeedrail.com",
+      "tags": [
+        "Data Feeds",
+        "PropTech",
+        "Freight",
+        "FMCSA",
+        "DACH",
+        "OpenAPI"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/feedrail-starter/main/openapi/feedrail.openapi.json"
+        },
+        {
+          "type": "PostmanCollection",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/feedrail-starter/main/postman/FeedRail.postman_collection.json"
+        },
+        {
+          "type": "PostmanWorkspace",
+          "url": "https://www.postman.com/benthepythondev0-49426/workspace/feedrail-b2b-data-feeds/overview"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/feedrail-starter"
+        },
+        {
+          "type": "Schemas",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/feedrail-starter/main/schemas/sample-response.schema.json"
+        },
+        {
+          "type": "Pricing",
+          "url": "https://getfeedrail.com/#pricing"
+        },
+        {
+          "type": "Samples",
+          "url": "https://getfeedrail.com/api/samples/freight"
+        },
+        {
+          "type": "Plans",
+          "url": "https://getfeedrail.com/api/plans"
+        }
+      ]
+    }
+  ],
+  "maintainers": [
+    {
+      "FN": "benthepythondev",
+      "url": "https://github.com/benthepythondev00"
+    }
+  ]
+}

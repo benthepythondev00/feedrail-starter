@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail live metrics response",
+  "type": "object",
+  "required": [
+    "proptech_listings",
+    "proptech_portals",
+    "freight_carriers",
+    "freight_new_authorities",
+    "dach_feeds_active",
+    "sla_uptime",
+    "async_proof_eta_hours",
+    "updated_at"
+  ],
+  "properties": {
+    "proptech_listings": {"type": "integer", "minimum": 0, "description": "Total PropTech listing rows in the live snapshot."},
+    "proptech_portals": {"type": "integer", "minimum": 0, "description": "Number of PropTech portals in the live snapshot."},
+    "freight_carriers": {"type": "integer", "minimum": 0, "description": "Total US FMCSA carrier rows in the live database."},
+    "freight_new_authorities": {"type": "integer", "minimum": 0, "description": "Carrier rows flagged as new authorities."},
+    "dach_feeds_active": {"type": "integer", "minimum": 0, "description": "Number of active DACH feeds."},
+    "sla_uptime": {"type": "string", "description": "Published broken-parser SLA.", "examples": ["99.5%"]},
+    "async_proof_eta_hours": {"type": "integer", "minimum": 0, "description": "Hours to return a custom 50-row proof sample."},
+    "updated_at": {"type": "string", "format": "date-time", "description": "UTC timestamp when the metrics were computed."}
+  }
+}

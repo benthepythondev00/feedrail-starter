@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail Freight sample response",
+  "type": "object",
+  "required": ["total_carriers", "new_authorities", "rows"],
+  "properties": {
+    "total_carriers": {"type": "integer", "minimum": 0, "description": "Total carriers in the live database."},
+    "new_authorities": {"type": "integer", "minimum": 0, "description": "Carriers flagged as new authorities."},
+    "rows": {"type": "array", "items": {"$ref": "freight-row.schema.json"}}
+  }
+}

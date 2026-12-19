@@ -1,0 +1,19 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "FeedRail B2B Data Feeds",
+  "description": "OpenAPI 3.1, JSON Schemas, Postman collection, zero-dependency Python client and CLI, and integration docs for FeedRail B2B Data Feeds. Covers keyless live samples for PropTech rental and sale listings, US FMCSA motor carrier authorities and DACH price, inventory and tariff rows, plus plans, sample requests, async custom specs and self-serve Stripe Checkout.",
+  "folders": ["docs", "examples", "openapi", "postman", "schemas", "skills"],
+  "excludeFolders": ["tests", "scripts", ".github"],
+  "excludeFiles": ["LICENSE", "apis.json"],
+  "rules": [
+    "Base URL is https://getfeedrail.com. All endpoints in openapi/feedrail.openapi.json are keyless; never require an API key to fetch samples.",
+    "GET /api/samples/{vertical} accepts proptech, freight or dach with limit from 1 to 50 and format json or csv. Unmatched filters fall back to unfiltered rows, so verify returned rows match the filter.",
+    "Validate rows with schemas/proptech-row.schema.json, schemas/freight-row.schema.json or schemas/dach-row.schema.json. Nullable fields are valid null values.",
+    "PropTech rows contain public listing facts only and never private-seller contact details.",
+    "Freight rows come from the public US DOT FMCSA Company Census dataset. FeedRail is not affiliated with FMCSA or the US DOT; verify records before contract or safety decisions and follow TCPA and CAN-SPAM for outreach.",
+    "Read prices from GET /api/plans. Annual plans equal 10 monthly payments (2 months free). Do not hardcode prices in new copy.",
+    "POST /api/checkout returns a Stripe Checkout Session URL and no charge occurs until payment. Never enter card details or submit payment in tests.",
+    "POST /api/async-spec with preferred_channel async_sample targets a verified 50-row proof within 24 hours. Never submit another person's email.",
+    "Never write API keys, tokens or customer data into files, prompts or logs."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeedRail plan",
+  "type": "object",
+  "required": ["id", "vertical", "name", "unit_amount", "currency", "interval", "display", "deliverable"],
+  "properties": {
+    "id": {"type": "string", "description": "Plan identifier used by POST /api/checkout.", "examples": ["freight_feed_monthly"]},
+    "vertical": {"type": "string", "enum": ["proptech", "freight", "dach"], "description": "Product vertical."},
+    "name": {"type": "string", "description": "Display name used on the Stripe checkout line item."},
+    "unit_amount": {"type": "integer", "minimum": 0, "description": "Price in the smallest currency unit (cents) per interval."},
+    "currency": {"type": "string", "enum": ["usd", "eur"], "description": "ISO 4217 currency code in lowercase."},
+    "interval": {"type": "string", "enum": ["month", "year"], "description": "Billing interval."},
+    "display": {"type": "string", "description": "Human-readable price label.", "examples": ["$750/mo"]},
+    "deliverable": {"type": "string", "description": "What the plan delivers."}
+  }
+}

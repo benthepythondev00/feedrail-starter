@@ -1,0 +1,422 @@
+{
+  "info": {
+    "_postman_id": "f4e1d2c3-7a8b-4c5d-9e0f-1a2b3c4d5e6f",
+    "name": "FeedRail B2B Data Feeds API",
+    "description": "Keyless requests for the FeedRail B2B Data Feeds API (PropTech listings, US FMCSA carriers, DACH price and inventory rows, plans, sample requests, async specs and Stripe Checkout). Set baseUrl (default https://getfeedrail.com), vertical (default freight) and token for sample downloads. Docs, OpenAPI and schemas: https://github.com/benthepythondev00/feedrail-starter . Product and self-serve plans: https://getfeedrail.com .",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://getfeedrail.com",
+      "type": "string"
+    },
+    {
+      "key": "vertical",
+      "value": "freight",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "replace-with-sample-token",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Discovery",
+      "item": [
+        {
+          "name": "Service health check (GET /health)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Returns API process status and the current UTC time. Free, no API key, no rate limit for normal use.",
+            "auth": {
+              "type": "noauth"
+            },
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"HTTP 200 and ok true\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  pm.expect(pm.response.json().ok).to.eql(true);",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Get live feed metrics (GET /api/metrics)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/metrics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "metrics"
+              ]
+            },
+            "description": "Returns live row counts for PropTech listings, FMCSA carriers and DACH feeds plus the published SLA and proof ETA. Free, no API key.",
+            "auth": {
+              "type": "noauth"
+            },
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"HTTP 200 with live counts\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  const body = pm.response.json();",
+                    "  pm.expect(body.proptech_listings).to.be.a(\"number\");",
+                    "  pm.expect(body.freight_carriers).to.be.a(\"number\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "List self-serve plans and prices (GET /api/plans)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/plans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "plans"
+              ],
+              "query": [
+                {
+                  "key": "vertical",
+                  "value": "freight",
+                  "description": "Optional vertical filter. Omit for all plans.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Returns the canonical plan table used by Stripe Checkout. Annual plans equal 10 monthly payments (2 months free). Filter by vertical when needed.",
+            "auth": {
+              "type": "noauth"
+            },
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"HTTP 200 with plans\", function () {",
+                    "  pm.response.to.have.status(200);",
+                    "  const body = pm.response.json();",
+                    "  pm.expect(body.plans).to.be.an(\"array\");",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Samples",
+      "item": [
+        {
+          "name": "Fetch a keyless live sample (GET /api/samples/{vertical})",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/samples/{{vertical}}?limit=5&format=json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "samples",
+                "{{vertical}}"
+              ],
+              "query": [
+                {
+                  "key": "filter",
+                  "value": "",
+                  "description": "Proptech: portal, country or city. Freight: two-letter US state code. DACH: feed_type or portal.",
+                  "disabled": true
+                },
+                {
+                  "key": "segment",
+                  "value": "insurance",
+                  "description": "Freight only: insurance or factoring.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "5",
+                  "description": "Rows to return.",
+                  "disabled": false
+                },
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json returns the envelope; csv downloads a CSV file.",
+                  "disabled": false
+                },
+                {
+                  "key": "session_id",
+                  "value": "",
+                  "description": "Optional caller session id for CSV download telemetry.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Returns up to 50 live rows from the chosen vertical with no API key and no signup. Use format=csv for a CSV download. Filters fall back to unfiltered rows on the server when nothing matches, so check the returned rows before assuming a filter applied.",
+            "auth": {
+              "type": "noauth"
+            },
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"HTTP 200 sample or documented 404\", function () {",
+                    "  pm.expect([200, 404]).to.include(pm.response.code);",
+                    "  if (pm.response.code === 200 && (pm.response.headers.get(\"Content-Type\") || \"\").includes(\"json\")) {",
+                    "    pm.expect(pm.response.json().rows).to.be.an(\"array\");",
+                    "  }",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Download a requested sample by token (GET /api/download/{token})",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/download/{{token}}?format=json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "download",
+                "{{token}}"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "csv downloads a CSV file; json returns the JSON envelope.",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Serves the sample tied to a token from POST /api/sample-request as CSV (default) or JSON. Each call increments the download counter.",
+            "auth": {
+              "type": "noauth"
+            },
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"HTTP 200 download or documented 404\", function () {",
+                    "  pm.expect([200, 404]).to.include(pm.response.code);",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Intake",
+      "item": [
+        {
+          "name": "Request an emailed sample and live download links (POST /api/sample-request)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/sample-request",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sample-request"
+              ]
+            },
+            "description": "Stores the sample request, emails CSV and JSON download links through Resend and returns both signed URLs. Example.com addresses are accepted for testing but no email is delivered to them.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"buyer@example.com\",\n  \"company\": \"Acme Realty\",\n  \"vertical\": \"freight\",\n  \"buyer_role\": \"insurance\",\n  \"filter_query\": \"TX\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"HTTP 200 sample links or documented 422\", function () {",
+                    "  pm.expect([200, 422]).to.include(pm.response.code);",
+                    "  if (pm.response.code === 200) { pm.expect(pm.response.json().ok).to.eql(true); }",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Submit a custom feed spec for a 24h proof (POST /api/async-spec)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/async-spec",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "async-spec"
+              ]
+            },
+            "description": "No-call async intake for a custom feed. Returns a spec id and ETA; async_sample channel targets a verified 50-row proof within 24 hours.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"buyer@example.com\",\n  \"company\": \"Acme Realty\",\n  \"vertical\": \"custom\",\n  \"target_urls\": \"https://example.com/listings, https://example.org/catalog\",\n  \"fields_needed\": \"title, price, city, url\",\n  \"destination\": \"s3\",\n  \"cadence\": \"daily\",\n  \"preferred_channel\": \"async_sample\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"HTTP 200 spec id or documented 422\", function () {",
+                    "  pm.expect([200, 422]).to.include(pm.response.code);",
+                    "  if (pm.response.code === 200) { pm.expect(pm.response.json().spec_id).to.be.a(\"string\"); }",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Checkout",
+      "item": [
+        {
+          "name": "Create a Stripe Checkout Session (POST /api/checkout)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "description": "Creates a pending order and a Stripe Checkout Session for a plan id from GET /api/plans. No charge occurs until the buyer completes payment on Stripe. Annual plans equal 10 monthly payments (2 months free).",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plan_id\": \"freight_feed_monthly\",\n  \"email\": \"buyer@example.com\",\n  \"company\": \"Acme Realty\",\n  \"utm_source\": \"github\",\n  \"utm_campaign\": \"feedrail-starter\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test(\"HTTP 200 checkout URL or documented error\", function () {",
+                    "  pm.expect([200, 400, 422, 503]).to.include(pm.response.code);",
+                    "  if (pm.response.code === 200) { pm.expect(pm.response.json().checkout_url).to.be.a(\"string\"); }",
+                    "});"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
